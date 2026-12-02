@@ -1,0 +1,21 @@
+xprof by KetcappDev
+Copyright (C) 2026 KetcappDev
+https://github.com/KetcappDev/xprof
+
+The xprof program (everything in this repository outside the sender/ folder) is free software: you can
+redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any later version. It is
+distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
+of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License (LICENSE) for
+more details.
+
+Additional term under section 7(b) of the GNU General Public License version 3: every copy and every
+modified version of the program, in source or object form, must keep the author attribution
+"xprof by KetcappDev" with a link to https://github.com/KetcappDev/xprof, both in its README (or the
+documentation that comes with it) and where the program shows it (the screen shown while xprof waits for
+a game). A modified version may add its own authors next to it, and must not present itself as the
+original.
+
+The sender/ folder (the xprof-sender crate, which engines compile into themselves) is licensed under
+either the Apache License, Version 2.0 (sender/LICENSE-APACHE) or the MIT license (sender/LICENSE-MIT), at
+your option, so that using it puts no obligation on your engine.

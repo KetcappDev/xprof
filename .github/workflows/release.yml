@@ -1,0 +1,43 @@
+# A tag like v0.1.0 pushed: xprof built on GitHub's Windows machine and attached to a release of that tag,
+# zipped with the README and licenses, with its SHA-256.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Test
+        run: cargo test --release --workspace
+
+      - name: Build
+        shell: pwsh
+        run: ./build-release.ps1
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = "xprof-${{ github.ref_name }}-windows-x64"
+          New-Item -ItemType Directory -Force $name | Out-Null
+          Copy-Item dist/xprof.exe, README.md, LICENSE, NOTICE $name
+          Copy-Item -Recurse docs $name
+          Compress-Archive -Path $name -DestinationPath "$name.zip"
+          $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name.zip" | Out-File -Encoding ascii "$name.zip.sha256"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            xprof-${{ github.ref_name }}-windows-x64.zip
+            xprof-${{ github.ref_name }}-windows-x64.zip.sha256
+          generate_release_notes: true

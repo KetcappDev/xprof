@@ -1,0 +1,25 @@
+[package]
+name = "xprof"
+version = "0.2.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Live frame profiler for D3D12 renderers in Rust: critical path, spikes, frame capture and pixel history, with an MCP server for AI agents."
+
+[dependencies]
+eframe = "0.37"
+egui_plot = "0.38"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+png = "0.18"
+windows-sys = { version = "0.61", features = ["Win32_System_ProcessStatus", "Win32_System_Threading", "Win32_Foundation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Diagnostics_Debug", "Win32_System_Time", "Win32_System_Memory", "Win32_System_Performance", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_Storage_Xps"] }
+
+[dev-dependencies]
+xprof-sender = { path = "sender" }
+
+[workspace]
+members = ["sender"]
+
+# Function names and source lines in xprof for anything built here (build-release.ps1 turns them off for
+# the exe it hands out).
+[profile.release]
+debug = "line-tables-only"
